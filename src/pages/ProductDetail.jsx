@@ -48,8 +48,9 @@ const ProductDetail = () => {
     products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4)
   , [products, product]);
 
+
   return (
-    <div style={{ background: 'white', minHeight: '100vh', paddingTop: '4rem' }}>
+    <div style={{ background: 'white', minHeight: '100vh', paddingTop: '8rem' }}>
       <div className="container">
         {/* Breadcrumb */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#64748b', fontSize: '0.85rem', marginBottom: '3rem' }}>
@@ -58,10 +59,10 @@ const ProductDetail = () => {
           <span style={{ color: 'var(--primary)', fontWeight: 600 }}>{product.name}</span>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))', gap: '6rem', marginBottom: '8rem' }}>
+        <div className="product-detail-grid">
           {/* Gallery Area */}
           <div style={{ position: 'relative' }}>
-             <div style={{ sticky: 'top', top: '120px' }}>
+             <div style={{ position: 'sticky', top: '120px' }}>
                 <div style={{ borderRadius: '30px', overflow: 'hidden', background: '#f8fafc', aspectRatio: '3/4', boxShadow: '0 30px 60px rgba(0,0,0,0.05)' }}>
                   <img src={product.image} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={product.name} />
                 </div>
@@ -83,7 +84,7 @@ const ProductDetail = () => {
                     <button style={{ color: '#64748b' }}><Share2 size={22} /></button>
                   </div>
                </div>
-               <h1 style={{ fontSize: '3.5rem', lineHeight: 1, marginBottom: '2rem' }}>{product.name}</h1>
+               <h1 className="product-title">{product.name}</h1>
                
                <div style={{ display: 'flex', alignItems: 'center', gap: '2.5rem' }}>
                   <span style={{ fontSize: '3rem', fontWeight: 900, color: 'var(--primary)' }}>₺{product.price.toLocaleString()}</span>
@@ -97,7 +98,7 @@ const ProductDetail = () => {
             <div style={{ background: '#f8fafc', padding: '3rem', borderRadius: '30px', marginBottom: '4rem' }}>
                <div style={{ marginBottom: '2.5rem' }}>
                   <p style={{ fontWeight: 800, fontSize: '0.9rem', marginBottom: '1.5rem', opacity: 0.6 }}>RENK SEÇİMİ: {selectedColor}</p>
-                  <div style={{ display: 'flex', gap: '1rem' }}>
+                  <div className="variant-scroll">
                     {product.colors.map(color => (
                        <button 
                          key={color}
@@ -107,7 +108,8 @@ const ProductDetail = () => {
                             background: selectedColor === color ? 'var(--primary)' : 'white',
                             color: selectedColor === color ? 'white' : 'var(--primary)',
                             boxShadow: selectedColor === color ? '0 10px 20px rgba(15,23,42,0.1)' : 'none',
-                            border: '1px solid #e2e8f0'
+                            border: '1px solid #e2e8f0',
+                            whiteSpace: 'nowrap'
                          }}
                        >
                          {color}
@@ -118,7 +120,7 @@ const ProductDetail = () => {
 
                <div style={{ marginBottom: '3rem' }}>
                   <p style={{ fontWeight: 800, fontSize: '0.9rem', marginBottom: '1.5rem', opacity: 0.6 }}>BEDEN SEÇİMİ</p>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(60px, 1fr))', gap: '1rem' }}>
                     {product.sizes.map(size => (
                        <button 
                          key={size}
@@ -137,7 +139,7 @@ const ProductDetail = () => {
                   </div>
                </div>
 
-               <div style={{ display: 'flex', gap: '1.5rem' }}>
+               <div className="add-to-cart-group">
                   <button 
                     onClick={handleAddToCart}
                     className="btn-primary" 
@@ -145,7 +147,7 @@ const ProductDetail = () => {
                   >
                     <ShoppingCart size={20} /> SEPETE EKLE
                   </button>
-                  <div style={{ display: 'flex', alignItems: 'center', background: 'white', borderRadius: '18px', border: '1px solid #e2e8f0', padding: '0 1rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', background: 'white', borderRadius: '18px', border: '1px solid #e2e8f0', padding: '0 1rem', height: '100%' }}>
                      <button onClick={() => setQuantity(Math.max(1, quantity - 1))} style={{ width: '40px', fontSize: '1.5rem' }}>-</button>
                      <span style={{ width: '40px', textAlign: 'center', fontWeight: 800 }}>{quantity}</span>
                      <button onClick={() => setQuantity(quantity + 1)} style={{ width: '40px', fontSize: '1.5rem' }}>+</button>
@@ -155,7 +157,7 @@ const ProductDetail = () => {
 
             {/* Detailed Tabs */}
             <div style={{ marginBottom: '4rem' }}>
-               <div style={{ display: 'flex', borderBottom: '1px solid #e2e8f0', gap: '2rem', marginBottom: '2.5rem' }}>
+               <div className="tabs-header">
                   {tabs.map(tab => (
                     <button 
                       key={tab.id}
@@ -164,7 +166,8 @@ const ProductDetail = () => {
                         padding: '1rem 0', fontWeight: 700, fontSize: '0.9rem',
                         color: activeTab === tab.id ? 'var(--primary)' : '#94a3b8',
                         borderBottom: activeTab === tab.id ? '3px solid var(--accent)' : '3px solid transparent',
-                        display: 'flex', alignItems: 'center', gap: '0.6rem'
+                        display: 'flex', alignItems: 'center', gap: '0.6rem',
+                        whiteSpace: 'nowrap'
                       }}
                     >
                       {tab.icon} {tab.label}
@@ -172,7 +175,7 @@ const ProductDetail = () => {
                   ))}
                </div>
                
-               <div style={{ fontSize: '1.1rem', color: '#64748b', lineHeight: 1.8 }}>
+               <div style={{ fontSize: '1.1rem', color: '#64748b', lineHeight: 1.8, marginTop: '2rem' }}>
                   {activeTab === 'description' && (
                     <p>{product.description}</p>
                   )}
@@ -212,7 +215,7 @@ const ProductDetail = () => {
             </div>
 
             {/* Support Badges */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', paddingTop: '3rem', borderTop: '1px solid #f1f5f9' }}>
+            <div className="badges-grid">
                <div style={{ textAlign: 'center' }}>
                   <Truck size={28} style={{ color: 'var(--accent)', marginBottom: '1rem' }} />
                   <p style={{ fontWeight: 800, fontSize: '0.85rem' }}>AYNI GÜN KARGO</p>
@@ -234,14 +237,35 @@ const ProductDetail = () => {
         
         {/* Related Products */}
         <section style={{ paddingBottom: '10rem' }}>
-           <h2 style={{ fontSize: '2.5rem', marginBottom: '4rem', textAlign: 'center' }}>İlginizi Çekebilecek Diğer Modeller</h2>
-           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '3rem' }}>
+           <h2 className="related-title">İlginizi Çekebilecek Diğer Modeller</h2>
+           <div className="product-grid">
               {relatedProducts.map(p => <ProductCard key={p.id} product={p} />)}
            </div>
         </section>
       </div>
+
+      <style>{`
+        .product-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 6rem; marginBottom: 8rem; }
+        .product-title { fontSize: 3.5rem; lineHeight: 1; marginBottom: 2rem; }
+        .variant-scroll { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .add-to-cart-group { display: flex; gap: 1.5rem; height: 60px; }
+        .tabs-header { display: flex; border-bottom: 1px solid #e2e8f0; gap: 2rem; overflow-x: auto; padding-bottom: 1px; }
+        .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding-top: 3rem; border-top: 1px solid #f1f5f9; }
+        .related-title { font-size: 2.5rem; margin-bottom: 4rem; text-align: center; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 3rem; }
+
+        @media (max-width: 768px) {
+            .product-detail-grid { grid-template-columns: 1fr; gap: 3rem; margin-bottom: 4rem; }
+            .product-title { font-size: 2.5rem; }
+            .variant-scroll { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 1rem; }
+            .add-to-cart-group { flex-direction: column; height: auto; }
+            
+            .badges-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .related-title { font-size: 2rem; margin-bottom: 2rem; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+      `}</style>
     </div>
   );
 };
-
 export default ProductDetail;

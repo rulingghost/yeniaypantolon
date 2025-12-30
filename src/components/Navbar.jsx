@@ -35,26 +35,12 @@ const Navbar = () => {
       <nav className={`glass-nav ${isScrolled ? 'nav-scrolled' : ''}`}>
         {/* Top Header - Super Minimal */}
         {!isScrolled && (
-          <div style={{ 
-            background: 'var(--primary)', 
-            color: 'white', 
-            fontSize: '0.65rem', 
-            padding: '0.7rem 0',
-            letterSpacing: '2px',
-            textAlign: 'center',
-            fontWeight: 700
-          }}>
+          <div className="top-bar">
             1500 TL ÜZERİ SİPARİŞLERDE ÜCRETSİZ KARGO VE DEĞİŞİM AVANTAJI
           </div>
         )}
 
-        <div className="container" style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center',
-          height: isScrolled ? '70px' : '100px',
-          transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
-        }}>
+        <div className="container nav-container">
           {/* Menu Button - Only show icon on desktop too if needed, but keeping it standard for now */}
           <div className="desktop-menu" style={{ flex: 1 }}>
             <ul style={{ display: 'flex', gap: '2.5rem', listStyle: 'none' }}>
@@ -67,31 +53,9 @@ const Navbar = () => {
           </div>
 
           {/* Logo Center */}
-          <Link to="/" style={{ 
-            display: 'flex', 
-            flexDirection: 'column', 
-            alignItems: 'center',
-            flex: 1,
-            zIndex: 1001 
-          }}>
-            <span style={{ 
-              fontFamily: 'Playfair Display', 
-              fontSize: isScrolled ? '1.8rem' : '2.8rem', 
-              fontWeight: 900, 
-              letterSpacing: '5px',
-              color: 'var(--primary)',
-              transition: 'all 0.5s ease'
-            }}>YENIAY</span>
-             <span style={{ 
-                fontSize: '0.55rem', 
-                letterSpacing: '6px', 
-                textTransform: 'uppercase',
-                color: 'var(--accent)',
-                marginTop: '-5px',
-                fontWeight: 800,
-                transition: 'all 0.5s ease',
-                opacity: isScrolled ? 0 : 1
-            }}>PURE ELEGANCE</span>
+          <Link to="/" className={`brand-logo ${isScrolled ? 'scrolled' : ''}`}>
+            <span className="brand-name">YENIAY</span>
+             <span className="brand-tagline">PURE ELEGANCE</span>
           </Link>
 
           {/* Actions Right */}
@@ -117,7 +81,7 @@ const Navbar = () => {
             <button 
               className="mobile-toggle" 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              style={{ padding: '0.5rem', marginLeft: '1rem' }}
+              style={{ padding: '0.5rem', marginLeft: '0.5rem' }}
             >
               {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
@@ -128,33 +92,32 @@ const Navbar = () => {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              style={{ 
-                position: 'fixed', 
-                inset: 0, 
-                background: 'white', 
-                zIndex: 1000,
-                padding: '12rem 2rem 2rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="mobile-menu-overlay"
             >
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '3rem', textAlign: 'center' }}>
+              <ul className="mobile-menu-list">
                 {categories.map((cat) => (
                   <li key={cat.name}>
                     <Link 
                       to={cat.path} 
                       onClick={() => setMobileMenuOpen(false)}
-                      style={{ fontSize: '3.5rem', fontWeight: 900, color: 'var(--primary)', fontFamily: 'Playfair Display' }}
+                      className="mobile-menu-link"
                     >
                       {cat.name}
                     </Link>
                   </li>
                 ))}
               </ul>
+              
+              <div className="mobile-menu-footer">
+                  <p>Bizi Takip Edin</p>
+                  <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '1rem', opacity: 0.5 }}>
+                      <Link to="#">Instagram</Link>
+                      <Link to="#">Twitter</Link>
+                  </div>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -165,6 +128,87 @@ const Navbar = () => {
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       <style>{`
+        .top-bar {
+            background: var(--primary); 
+            color: white; 
+            font-size: 0.65rem; 
+            padding: 0.7rem 0;
+            letter-spacing: 2px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: ${isScrolled ? '70px' : '100px'};
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            z-index: 1001;
+            color: var(--primary);
+            transition: all 0.5s ease;
+        }
+        
+        .brand-name {
+            font-family: 'Playfair Display'; 
+            font-size: ${isScrolled ? '1.8rem' : '2.8rem'}; 
+            font-weight: 900; 
+            letter-spacing: 5px;
+            transition: all 0.5s ease;
+        }
+
+        .brand-tagline {
+            font-size: 0.55rem; 
+            letter-spacing: 6px; 
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-top: -5px;
+            font-weight: 800;
+            transition: all 0.5s ease;
+            opacity: ${isScrolled ? 0 : 1};
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 1000;
+            padding: 8rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            text-align: center;
+            list-style: none;
+        }
+
+        .mobile-menu-link {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            font-family: 'Playfair Display';
+        }
+        
+        .mobile-menu-footer {
+            margin-top: auto;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
         .nav-icon-btn { 
             color: var(--primary); 
             padding: 0.8rem; 
@@ -222,6 +266,22 @@ const Navbar = () => {
         
         @media (max-width: 768px) {
             .d-none-mobile { display: none !important; }
+            
+            .brand-name {
+                font-size: 1.8rem;
+            }
+            .brand-tagline {
+                display: none;
+            }
+            .mobile-menu-link {
+                font-size: 2rem;
+            }
+            .nav-container {
+                height: 70px !important;
+            }
+            .top-bar {
+                display: none;
+            }
         }
       `}</style>
     </>

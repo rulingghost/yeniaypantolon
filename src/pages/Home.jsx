@@ -21,32 +21,32 @@ const Home = () => {
       <CountdownBanner />
 
       {/* Philosophy Section */}
-      <section style={{ padding: '12rem 0', background: '#000', color: 'white' }}>
+      <section className="philosophy-section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '8rem', alignItems: 'center' }}>
+          <div className="philosophy-grid">
              <div>
                 <motion.span 
                    initial={{ opacity: 0 }}
                    whileInView={{ opacity: 1 }}
                    viewport={{ once: true }}
-                   style={{ color: 'var(--accent)', fontWeight: 800, letterSpacing: '5px', fontSize: '0.8rem' }}
+                   className="section-subtitle"
                 >
                     FELSEFEMİZ
                 </motion.span>
-                <h2 style={{ fontSize: '4rem', marginTop: '2rem', lineHeight: 1 }}>Zamanın <br /> Ötesinde <br /> Bir Duruş.</h2>
+                <h2 className="philosophy-title">Zamanın <br /> Ötesinde <br /> Bir Duruş.</h2>
              </div>
              <div>
-                <p style={{ fontSize: '1.4rem', lineHeight: 1.8, fontWeight: 300, opacity: 0.8 }}>
+                <p className="philosophy-text">
                     Yeniay olarak sadece pantolon üretmiyoruz; her bir dikişte konforu ve stili harmanlıyoruz. Seçilmiş kumaşlar ve usta ellerin dokunuşuyla her parça bir sanat eserine dönüşüyor.
                 </p>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', marginTop: '4rem' }}>
+                <div className="stats-grid">
                     <div>
-                        <h4 style={{ color: 'var(--accent)', fontSize: '2.5rem', marginBottom: '0.5rem' }}>150+</h4>
-                        <p style={{ fontSize: '0.8rem', opacity: 0.5, letterSpacing: '2px' }}>BAYİ AĞI</p>
+                        <h4 className="stat-number">150+</h4>
+                        <p className="stat-label">BAYİ AĞI</p>
                     </div>
                     <div>
-                        <h4 style={{ color: 'var(--accent)', fontSize: '2.5rem', marginBottom: '0.5rem' }}>29 YIL</h4>
-                        <p style={{ fontSize: '0.8rem', opacity: 0.5, letterSpacing: '2px' }}>TECRÜBE</p>
+                        <h4 className="stat-number">29 YIL</h4>
+                        <p className="stat-label">TECRÜBE</p>
                     </div>
                 </div>
              </div>
@@ -55,18 +55,14 @@ const Home = () => {
       </section>
 
       {/* Featured Grid */}
-      <section style={{ padding: '10rem 0' }}>
+      <section className="featured-section">
         <div className="container">
-          <header style={{ textAlign: 'center', marginBottom: '8rem' }}>
+          <header style={{ textAlign: 'center', marginBottom: '8rem' }} className="section-header">
              <h2 className="section-title">Haftanın Seçkisi</h2>
-             <p style={{ color: 'var(--text-muted)', fontSize: '1.2rem', maxWidth: '600px', margin: '0 auto' }}>Tasarımlarımızdaki ince detayları ve her bedende mükemmel duruşu keşfedin.</p>
+             <p className="section-desc">Tasarımlarımızdaki ince detayları ve her bedende mükemmel duruşu keşfedin.</p>
           </header>
 
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', 
-            gap: '4rem 2rem' 
-          }}>
+          <div className="product-grid">
             {featuredProducts.map((p, i) => (
               <motion.div
                 key={p.id}
@@ -87,16 +83,16 @@ const Home = () => {
       </section>
 
       {/* Craftsmanship Section */}
-      <section style={{ height: '90vh', position: 'relative', overflow: 'hidden' }}>
+      <section className="craftsmanship-section">
          <img 
             src={craftsmanshipImg} 
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+            className="craftsmanship-img"
          />
-         <div style={{ position: 'absolute', inset: 0, background: 'rgba(5,5,5,0.7)', display: 'flex', alignItems: 'center' }}>
-            <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem' }}>
+         <div className="craftsmanship-overlay">
+            <div className="container craftsmanship-container">
                 <div style={{ color: 'white' }}>
-                    <h2 style={{ fontSize: '5rem', lineHeight: 1, marginBottom: '3rem' }}>Detaylardaki <br /><span style={{ color: 'var(--accent)' }}>Mükemmellik.</span></h2>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem' }}>
+                    <h2 className="craftsmanship-title">Detaylardaki <br /><span style={{ color: 'var(--accent)' }}>Mükemmellik.</span></h2>
+                    <div className="features-list">
                         {[
                             { icon: <Scissors size={32} />, title: 'Özel Kesim', desc: 'Vücut tipinize uyum sağlayan ergonomik kalıplar.' },
                             { icon: <Droplets size={32} />, title: 'Premium Kumaş', desc: 'Leke tutmayan ve nefes alan özel dokuma lifler.' }
@@ -114,21 +110,17 @@ const Home = () => {
       </section>
 
       {/* Latest Arrivals - Big Slide Experience */}
-      <section style={{ padding: '10rem 0', background: '#fafafa' }}>
+      <section className="arrivals-section">
         <div className="container">
-           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '6rem' }}>
+           <div className="arrivals-header">
               <div>
-                <h2 style={{ fontSize: '3.5rem' }}>Yeni Gelenler</h2>
+                <h2 className="section-title-sm">Yeni Gelenler</h2>
                 <p style={{ color: 'var(--text-muted)', marginTop: '1rem' }}>Sezonun en taze parçalarıyla tanışın.</p>
               </div>
-              <Link to="/koleksiyon" style={{ fontWeight: 800, letterSpacing: '2px', borderBottom: '2px solid var(--accent)', paddingBottom: '0.5rem' }}>KOLEKSİYONA GİT</Link>
+              <Link to="/koleksiyon" className="collection-link">KOLEKSİYONA GİT</Link>
            </div>
           
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))', 
-            gap: '4rem 2rem' 
-          }}>
+          <div className="product-grid">
             {newArrivals.map((p, i) => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -137,13 +129,9 @@ const Home = () => {
       </section>
 
       {/* Features Grid - Modern Layout */}
-      <section style={{ padding: '8rem 0', background: 'white', borderTop: '1px solid #f0f0f0' }}>
+      <section className="benefits-section">
         <div className="container">
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-            gap: '4rem' 
-          }}>
+          <div className="benefits-grid">
             {[
               { icon: <Truck size={36} />, title: 'Aynı Gün Kargo', desc: 'Saat 15:00\'e kadar verilen siparişler aynı gün kapınızda.' },
               { icon: <ShieldCheck size={36} />, title: 'IYZICO Güvenliği', desc: 'Banka kartınızla 256-bit SSL korumalı güvenli alışveriş.' },
@@ -164,6 +152,61 @@ const Home = () => {
       <section style={{ padding: '6rem 4rem', background: '#000', textAlign: 'center' }}>
          <h3 style={{ color: 'white', fontSize: '1.2rem', letterSpacing: '8px', opacity: 0.5, textTransform: 'uppercase' }}>#yeniaystyle</h3>
       </section>
+
+      <style>{`
+        .philosophy-section { padding: 12rem 0; background: #000; color: white; }
+        .philosophy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8rem; align-items: center; }
+        .philosophy-title { font-size: 4rem; margin-top: 2rem; line-height: 1; }
+        .section-subtitle { color: var(--accent); font-weight: 800; letter-spacing: 5px; font-size: 0.8rem; }
+        .philosophy-text { font-size: 1.4rem; line-height: 1.8; font-weight: 300; opacity: 0.8; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 4rem; }
+        .stat-number { color: var(--accent); font-size: 2.5rem; margin-bottom: 0.5rem; }
+        .stat-label { font-size: 0.8rem; opacity: 0.5; letter-spacing: 2px; }
+
+        .featured-section { padding: 10rem 0; }
+        .section-desc { color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 4rem 2rem; }
+
+        .craftsmanship-section { height: 90vh; position: relative; overflow: hidden; }
+        .craftsmanship-img { width: 100%; height: 100%; object-fit: cover; }
+        .craftsmanship-overlay { position: absolute; inset: 0; background: rgba(5,5,5,0.7); display: flex; align-items: center; }
+        .craftsmanship-container { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+        .craftsmanship-title { font-size: 5rem; line-height: 1; margin-bottom: 3rem; }
+        .features-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+        .arrivals-section { padding: 10rem 0; background: #fafafa; }
+        .arrivals-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6rem; }
+        .section-title-sm { font-size: 3.5rem; }
+        .collection-link { font-weight: 800; letter-spacing: 2px; border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; }
+
+        .benefits-section { padding: 8rem 0; background: white; border-top: 1px solid #f0f0f0; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4rem; }
+
+        @media (max-width: 768px) {
+            .philosophy-section { padding: 6rem 0; }
+            .philosophy-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .philosophy-title { font-size: 2.5rem; }
+            .philosophy-text { font-size: 1.1rem; }
+            .stats-grid { gap: 2rem; }
+            
+            .featured-section, .arrivals-section { padding: 6rem 0; }
+            .section-header { margin-bottom: 4rem !important; }
+            .product-grid { grid-template-columns: 1fr; gap: 3rem; }
+            
+            .craftsmanship-section { height: auto; padding: 6rem 0; background: #111; }
+            .craftsmanship-img { display: none; }
+            .craftsmanship-overlay { position: relative; background: transparent; padding: 0; }
+            .craftsmanship-container { grid-template-columns: 1fr; gap: 3rem; }
+            .craftsmanship-title { font-size: 3rem; margin-bottom: 2rem; }
+            .features-list { grid-template-columns: 1fr; gap: 2.5rem; }
+
+            .arrivals-header { flex-direction: column; align-items: flex-start; gap: 2rem; margin-bottom: 4rem; }
+            .section-title-sm { font-size: 2.5rem; }
+            
+            .benefits-section { padding: 6rem 0; }
+            .benefits-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+      `}</style>
     </main>
   );
 };
