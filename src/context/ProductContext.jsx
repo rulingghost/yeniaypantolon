@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import product1 from '../assets/images/product-1.png';
+import product2 from '../assets/images/product-2.png';
 
 const ProductContext = createContext();
 
@@ -21,7 +23,7 @@ const initialProducts = [
     fabricDetail: '%97 Pamuk, %3 Elastane',
     washingGuide: ['30 Derecede Yıkayınız', 'Ağartıcı Kullanmayınız', 'Düşük Isıda Ütüleyiniz'],
     stock: { '46': 10, '48': 15, '50': 20, '52': 5, '54': 8, '56': 3 },
-    image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=800' 
+    image: product1 
   },
   { 
     id: 2, 
@@ -37,7 +39,7 @@ const initialProducts = [
     fabricDetail: '%98 Pamuk, %2 Likra',
     washingGuide: ['Ters Çevirip Yıkayınız', '30 Derece Uygundur', 'Tamburlu Kurutma Yapmayınız'],
     stock: { '30/32': 25, '32/32': 30, '34/32': 15, '36/32': 10 },
-    image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&q=80&w=800' 
+    image: product2 
   }
 ];
 

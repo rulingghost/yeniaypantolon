@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Building2, Mail, Phone, Send, CheckCircle2, FileText, Users, Globe2, Briefcase } from 'lucide-react';
 import { useProducts } from '../context/ProductContext';
 import { Link } from 'react-router-dom';
+import wholesaleImg from '../assets/images/factory.png';
 
 const WholesalePage = () => {
   const { addToast } = useProducts();
@@ -25,7 +26,7 @@ const WholesalePage = () => {
       {/* Cinematic Hero */}
       <section style={{ position: 'relative', height: '60vh', minHeight: '500px', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', marginBottom: '8rem' }}>
          <img 
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2000" 
+            src={wholesaleImg} 
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
          />
          <div style={{ position: 'absolute', inset: 0, background: 'rgba(5,5,5,0.6)' }} />

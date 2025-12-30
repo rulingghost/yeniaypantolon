@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Scissors, Ruler, Users, Globe, Award, ShieldCheck } from 'lucide-react';
+import aboutIntroImg from '../assets/images/about-intro.png';
+import factoryImg from '../assets/images/factory.png';
 
 const AboutPage = () => {
   return (
@@ -24,7 +26,7 @@ const AboutPage = () => {
            </div>
            <div className="about-image-wrapper">
               <img 
-                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1200" 
+                src={aboutIntroImg} 
                 alt="Production"
                 className="about-main-img"
               />
@@ -62,8 +64,8 @@ const AboutPage = () => {
            </div>
            
            <div className="manufacture-images">
-              <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80&w=1200" alt="Factory" />
-              <img src="https://images.unsplash.com/photo-1574672280600-4accfa5b6f98?auto=format&fit=crop&q=80&w=1200" alt="Production" />
+              <img src={factoryImg} alt="Factory" />
+              <img src={aboutIntroImg} alt="Production" />
            </div>
         </section>
 

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { MousePointer2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import heroImg from '../assets/images/hero.png';
 
 const Hero = () => {
   const containerRef = useRef(null);
@@ -30,7 +31,7 @@ const Hero = () => {
         opacity
       }}>
         <img 
-          src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&q=95&w=2500" 
+          src={heroImg} 
           alt="Luxury Fashion Hero" 
           style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.7 }}
         />

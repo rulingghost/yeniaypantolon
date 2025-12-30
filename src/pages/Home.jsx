@@ -6,6 +6,7 @@ import { Truck, ShieldCheck, RefreshCcw, CreditCard, ArrowRight, Scissors, Ruler
 import { useProducts } from '../context/ProductContext';
 import { Link } from 'react-router-dom';
 import CountdownBanner from '../components/CountdownBanner';
+import craftsmanshipImg from '../assets/images/craftsmanship.png';
 
 const Home = () => {
   const { products } = useProducts();
@@ -88,7 +89,7 @@ const Home = () => {
       {/* Craftsmanship Section */}
       <section style={{ height: '90vh', position: 'relative', overflow: 'hidden' }}>
          <img 
-            src="https://images.unsplash.com/photo-1598454061631-420244ba582d?auto=format&fit=crop&q=80&w=2500" 
+            src={craftsmanshipImg} 
             style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
          />
          <div style={{ position: 'absolute', inset: 0, background: 'rgba(5,5,5,0.7)', display: 'flex', alignItems: 'center' }}>
